@@ -1,6 +1,6 @@
 /* Тексты llms.txt собираются только из словарей, data.ts и полей JSON-LD. */
 import { translations, type Lang } from './i18n'
-import { articles, links, profile, projectsMeta } from './data'
+import { articles, links, openSourceLibraries, profile, projectsMeta } from './data'
 import {
   aboutBadges,
   alternateNames,
@@ -93,12 +93,15 @@ function articleLines(): string[] {
   return articles.map((article) => linkLine(article.title, article.url, `${article.source} · ${article.date}`))
 }
 
+function openSourceLines(): string[] {
+  return openSourceLibraries.map((meta) => {
+    const localized = translations.en.openSource.items.find((item) => item.name === meta.name)
+    return linkLine(meta.name, meta.url, localized?.desc)
+  })
+}
+
 function pypiLines(): string[] {
-  const lines: string[] = []
-  for (const meta of projectsMeta) {
-    if (meta.pypi) lines.push(linkLine(meta.name, meta.pypi, 'PyPI'))
-  }
-  return lines
+  return openSourceLibraries.map((meta) => linkLine(meta.name, meta.pypi, 'PyPI'))
 }
 
 /** Optional — секция спецификации llmstxt.org для вторичных ссылок. */
@@ -110,7 +113,8 @@ function linkSections(includeFull: boolean): string[] {
       translations.en.contact.profilesLabel,
       profileLinks.map((item) => linkLine(item.name, item.url, item.handle)),
     ),
-    section(translations.en.nav.projects, projectLines()),
+    section('Open Source', openSourceLines()),
+    section('Projects', projectLines()),
     // Заголовок секции фиксированный: подпись в навигации сайта может быть длиннее.
     section('Writing', articleLines()),
   ]
@@ -138,6 +142,8 @@ function renderCv(lang: Lang): string {
   }
   chunks.push(t.stack.label, t.stack.heading)
   for (const group of t.stack.groups) chunks.push(group.title, bulletList(group.items))
+  chunks.push(t.openSource.label, t.openSource.heading, t.openSource.sub)
+  for (const item of t.openSource.items) chunks.push(item.name, item.desc)
   chunks.push(t.projects.label, t.projects.heading, t.projects.sub)
   for (const item of t.projects.items) chunks.push(item.name, item.desc)
   chunks.push(t.writing.label, t.writing.heading, t.writing.sub)

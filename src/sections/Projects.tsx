@@ -1,4 +1,4 @@
-import { ArrowUpRight, Package, Smartphone } from 'lucide-react'
+import { ArrowUpRight, Smartphone } from 'lucide-react'
 import { useLang } from '../i18n'
 import { projectsMeta } from '../data'
 import SectionHead from './SectionHead'
@@ -30,11 +30,6 @@ export default function Projects() {
                   {'</>'}
                 </span>
                 <div className="flex items-center gap-2">
-                  {meta.pypi && (
-                    <span className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-medium text-white/75">
-                      <Package size={11} /> PyPI
-                    </span>
-                  )}
                   {meta.product && (
                     <span className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-medium text-white/75">
                       <Smartphone size={11} /> {meta.product}

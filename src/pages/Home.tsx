@@ -6,6 +6,7 @@ import Hero from '../sections/Hero'
 import About from '../sections/About'
 import Experience from '../sections/Experience'
 import Stack from '../sections/Stack'
+import OpenSource from '../sections/OpenSource'
 import Projects from '../sections/Projects'
 import Writing from '../sections/Writing'
 import Contact from '../sections/Contact'
@@ -24,6 +25,7 @@ function Page() {
             <About />
             <Experience />
             <Stack />
+            <OpenSource />
             <Projects />
             <Writing />
             <Contact />

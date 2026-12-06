@@ -20,7 +20,7 @@ for (const [lang, path, name] of [['en', '/', 'Alexander'], ['ru', '/ru/', 'Ал
   assert(!/</.test(h1), h1)
   const h1Text = h1.replace(/\s+/g, ' ').trim()
   assert.equal(h1Text, fullNames[lang])
-  assert(html.includes(name) && html.includes('EchoLang') && html.includes('fastapi-viewsets'))
+  assert(html.includes(name) && html.includes('EchoLang') && html.includes('fastapi-viewsets') && html.includes('django-modelsheet'))
   assert(!html.toLowerCase().includes(removedProduct))
   assert(!html.includes('<div id="root"></div>'))
   assert.equal((html.match(/<link rel="alternate" hreflang=/g) || []).length, 4)
@@ -72,6 +72,7 @@ for (const [lang, path, name] of [['en', '/', 'Alexander'], ['ru', '/ru/', 'Ал
   assert(html.includes(`<link rel="alternate" hreflang="en" href="${base}/" />`))
   assert.equal((html.match(/hreflang="x-default"/g) || []).length, 1)
   assert(html.includes('href="#experience"'))
+  assert(html.includes('href="#opensource"'))
   assert(html.includes('href="#projects"'))
   assert(html.includes('href="#writing"'))
   if (lang !== 'en') assert(html.includes('English version of this page'))
@@ -92,6 +93,9 @@ for (const [lang, path, name] of [['en', '/', 'Alexander'], ['ru', '/ru/', 'Ал
   const website = blocks.find((block) => block['@type'] === 'WebSite')
   assert.equal(website['@id'], `${base}/#website`)
   assert.equal(website.publisher['@id'], `${base}/#person`)
+  const software = blocks.filter((block) => block['@type'] === 'SoftwareSourceCode')
+  assert.equal(software.length, 5)
+  assert(software.some((block) => block.name === 'django-openrouter' && block.downloadUrl.includes('pypi.org')))
   for (const match of html.matchAll(/(?:src|href|srcset|imagesrcset)="([^"]+)"/g)) {
     for (const part of match[1].split(',')) {
       const url = part.trim().split(/\s+/)[0]
@@ -110,12 +114,13 @@ const llmsFull = await readFile('dist/llms-full.txt', 'utf8')
 assert.equal(llms, await readFile('public/llms.txt', 'utf8'))
 assert.equal(llmsFull, await readFile('public/llms-full.txt', 'utf8'))
 assert.equal(llms.split('\n')[0], '# Alexander Valenchits')
-assert(llms.includes('> Python Django / FastAPI developer. Backend developer, Minsk, Belarus, remote. Tech Lead for LLM and RAG.'))
+assert(llms.includes('> Python Django / FastAPI developer. Backend Tech Lead in Minsk, remote. LLM, RAG and PyPI open-source author.'))
 assert(llms.includes('## English\n\n- [Alexander Valenchits](https://valenchits.dev/):'))
 assert(llms.includes('## Russian\n\n- [Александр Валенчиц](https://valenchits.dev/ru/):'))
 assert(llms.includes('## Belarusian\n\n- [Аляксандр Валенчыц](https://valenchits.dev/be/):'))
 assert(llms.includes('## Find me on\n'))
-assert(llms.includes('## Projects & Open Source\n'))
+assert(llms.includes('## Open Source\n'))
+assert(llms.includes('## Projects\n'))
 assert(llms.includes('## Writing\n'))
 assert(llms.includes('## Optional\n'))
 for (const url of [
@@ -127,6 +132,8 @@ for (const url of [
   'https://hirify.me/valenchits',
   'https://echolang.io',
   'https://github.com/svalench/fastapi_viewsets',
+  'https://github.com/svalench/django-modelsheet',
+  'https://github.com/svalench/django-openrouter',
   'https://github.com/svalench/django_graph_search',
   'https://github.com/svalench/llm-cache-router',
   `${base}/llms-full.txt`,
@@ -134,7 +141,7 @@ for (const url of [
   assert(llms.includes(`](${url})`), url)
 }
 assert(llmsFull.startsWith('# Alexander Valenchits\n'))
-assert(llmsFull.includes('> Python Django / FastAPI developer. Backend developer, Minsk, Belarus, remote. Tech Lead for LLM and RAG.'))
+assert(llmsFull.includes('> Python Django / FastAPI developer. Backend Tech Lead in Minsk, remote. LLM, RAG and PyPI open-source author.'))
 assert(llmsFull.includes('Python Django / FastAPI developer and backend developer, Minsk, Belarus, remote.'))
 assert(!llmsFull.includes(`${base}/llms-full.txt`))
 assert(!`${llms}\n${llmsFull}\n${sitemap}`.toLowerCase().includes(removedProduct))
@@ -142,7 +149,9 @@ assert.equal((sitemap.match(/<loc>/g) || []).length, 3)
 assert(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'))
 assert(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap))
 assert.equal((sitemap.match(/hreflang="x-default" href="https:\/\/valenchits\.dev\/"/g) || []).length, 3)
-assert((await readFile('dist/404.html', 'utf8')).includes('noindex'))
+const notFound = await readFile('dist/404.html', 'utf8')
+assert(notFound.includes('noindex'))
+assert(notFound.includes('href="https://valenchits.dev/ru/"'))
 for (const file of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'og.jpg']) {
   await access(`dist/${file}`)
 }
