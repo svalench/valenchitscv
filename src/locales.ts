@@ -22,9 +22,9 @@ export const alternateNames = [
   'svalench',
 ]
 export const metaDescriptions: Record<Lang, string> = {
-  en: 'Python Django / FastAPI developer. Backend developer, Minsk, Belarus, remote. Tech Lead for LLM and RAG.',
-  ru: 'Python-разработчик Django/FastAPI, Минск. Backend на FastAPI и Django, удалённо. LLM и RAG.',
-  be: 'Python-распрацоўшчык Django/FastAPI, Мінск. Backend на FastAPI і Django, аддалена. LLM і RAG.',
+  en: 'Python Django / FastAPI developer. Backend Tech Lead in Minsk, remote. LLM, RAG and PyPI open-source author.',
+  ru: 'Python Django/FastAPI, Минск, удалённо. Tech Lead: LLM, RAG и автор пакетов на PyPI.',
+  be: 'Python Django/FastAPI, Мінск, аддалена. Tech Lead: LLM, RAG і аўтар пакетаў на PyPI.',
 }
 
 /** Alt фото и карточки шаринга. Текст не совпадает с H1 (имя без описания). */

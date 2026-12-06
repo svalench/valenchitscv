@@ -70,6 +70,20 @@ try {
       inLanguage: ['en', 'ru', 'be'],
       publisher: { '@id': `${base}/#person` },
     }
+    const softwareBlocks = page.softwareSourceCode.map((lib, index) => ({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareSourceCode',
+      '@id': `${base}/#software-${index}`,
+      name: lib.name,
+      description: lib.description,
+      url: lib.codeRepository,
+      codeRepository: lib.codeRepository,
+      programmingLanguage: lib.programmingLanguage,
+      softwareVersion: lib.softwareVersion,
+      license: lib.license,
+      downloadUrl: lib.downloadUrl,
+      author: { '@id': `${base}/#person` },
+    }))
     const alternates = langs.filter((lang) => lang !== page.lang)
     // x-default и en оба ведут на https://valenchits.dev/ — одна каноническая страница по умолчанию.
     const tags = `<link rel="canonical" href="${page.url}" />
@@ -91,7 +105,8 @@ try {
       <meta name="twitter:image" content="${base}/og.jpg" />
       <meta name="twitter:image:alt" content="${escape(page.ogImageAlt)}" />
       <script type="application/ld+json">${jsonLd(schema)}</script>
-      <script type="application/ld+json">${jsonLd(website)}</script>`
+      <script type="application/ld+json">${jsonLd(website)}</script>
+      ${softwareBlocks.map((block) => `<script type="application/ld+json">${jsonLd(block)}</script>`).join('\n      ')}`
     const output = template
       .replace('<html lang="en">', `<html lang="${page.lang}">`)
       .replace(/<title>.*?<\/title>/s, `<title>${escape(title)}</title>`)
@@ -126,7 +141,7 @@ try {
   )
   await writeFile(
     'dist/404.html',
-    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 — Page not found</title></head><body><main><h1>404 — Page not found</h1><a href="/">Alexander Valenchits — Home</a></main></body></html>',
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 — Page not found | Alexander Valenchits</title><meta name="description" content="This page does not exist. Return to the CV homepage."><link rel="canonical" href="https://valenchits.dev/404.html"></head><body><main><h1>404 — Page not found</h1><p>The page you requested is not on this site.</p><nav aria-label="Home"><ul><li><a href="https://valenchits.dev/">Alexander Valenchits — Home (English)</a></li><li><a href="https://valenchits.dev/ru/">Александр Валенчиц — главная (Русский)</a></li><li><a href="https://valenchits.dev/be/">Аляксандр Валенчыц — галоўная (Беларуская)</a></li></ul></nav></main></body></html>',
   )
 } finally {
   await server.close()

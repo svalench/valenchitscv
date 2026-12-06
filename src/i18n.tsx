@@ -14,7 +14,7 @@ export interface ExperienceItem {
 }
 
 export interface Translation {
-  nav: { about: string; experience: string; stack: string; projects: string; writing: string; contact: string }
+  nav: { about: string; experience: string; stack: string; openSource: string; projects: string; writing: string; contact: string }
   hero: {
     badge: string
     role: string
@@ -44,6 +44,13 @@ export interface Translation {
     heading: string
     groups: { title: string; items: string[] }[]
   }
+  openSource: {
+    label: string
+    heading: string
+    sub: string
+    viewRepo: string
+    items: { name: string; desc: string }[]
+  }
   projects: {
     label: string
     heading: string
@@ -71,6 +78,8 @@ export interface Translation {
     afterExperience: string
     stack: string
     afterStack: string
+    openSource: string
+    afterOpenSource: string
     projects: string
     afterProjects: string
     writing: string
@@ -80,7 +89,7 @@ export interface Translation {
 }
 
 const en: Translation = {
-  nav: { about: 'About me', experience: 'Work experience', stack: 'Tech stack', projects: "Projects & Open Source", writing: 'Technical writing', contact: 'Contact details' },
+  nav: { about: 'About me', experience: 'Work experience', stack: 'Tech stack', openSource: 'Open source', projects: 'Projects', writing: 'Technical writing', contact: 'Contact details' },
   hero: {
     badge: 'Open to work',
     role: 'Backend Tech Lead · AI Engineer · Open-Source Author',
@@ -92,7 +101,7 @@ const en: Translation = {
   stats: [
     { value: '12+', label: 'Years in engineering' },
     { value: '20+', label: 'Public repositories' },
-    { value: '3', label: 'PyPI packages' },
+    { value: '5', label: 'PyPI packages' },
     { value: '10+', label: 'Technical articles' },
   ],
   about: {
@@ -179,17 +188,42 @@ const en: Translation = {
       { title: 'Frontend', items: ['Vue.js', 'Nuxt', 'React (dashboards)', 'HTML', 'JavaScript', 'Responsive design', 'SEO'] },
     ],
   },
+  openSource: {
+    label: 'Open source',
+    heading: 'Published Python libraries',
+    sub: 'Reusable packages on PyPI — Django admin tooling, FastAPI CRUD generators, vector search, LLM routing and OpenRouter management.',
+    viewRepo: 'GitHub',
+    items: [
+      {
+        name: 'fastapi-viewsets',
+        desc: 'DRF-style viewsets for FastAPI with SQLAlchemy, Tortoise and Peewee adapters plus Pydantic v2 support.',
+      },
+      {
+        name: 'django-graph-search',
+        desc: 'Vector search for Django models with graph relations, optional LangGraph pipeline and conversational search.',
+      },
+      {
+        name: 'llm-cache-router',
+        desc: 'Semantic cache, multi-provider LLM router and cost tracker (OpenAI, Anthropic, Gemini, Ollama, MiniMax and more).',
+      },
+      {
+        name: 'django-openrouter',
+        desc: 'Reusable Django app for OpenRouter models, usage profiles, budgets and request logs from Django admin.',
+      },
+      {
+        name: 'django-modelsheet',
+        desc: 'Spreadsheet editing, formulas and previewed bulk operations for Django Admin.',
+      },
+    ],
+  },
   projects: {
-    label: "Projects & Open Source",
-    heading: "Products, libraries & tools",
-    sub: 'Production-grade open source and shipped AI products — published on GitHub and PyPI, in the App Store, written about on Medium and dev.to.',
+    label: 'Projects',
+    heading: 'Products & tools',
+    sub: 'Shipped apps and side tools beyond the PyPI libraries — iOS, CLI utilities and integrations.',
     viewRepo: 'View repository',
     viewSite: 'Visit site',
     items: [
       { name: 'EchoLang', desc: 'Offline AI voice translator for iPhone — on-device Whisper speech recognition and TranslateGemma translation via MLX. 33 languages, no cloud, no accounts, fully private.' },
-      { name: 'fastapi-viewsets', desc: 'DRF-style ViewSets for FastAPI — auto-generates CRUD endpoints from SQLAlchemy, Tortoise or Peewee models.' },
-      { name: 'django-graph-search', desc: 'Production-ready semantic vector search for Django — traverses FK/M2M relations, RAG-ready, zero migrations.' },
-      { name: 'llm-cache-router', desc: 'Semantic caching + multi-provider LLM routing with cost tracking — a lightweight production library.' },
       { name: 'testcaseer', desc: 'CLI tool that transforms browser actions into ready-to-use test cases. Stop writing them by hand.' },
       { name: 'pgadmin-ai-gateway', desc: 'Secure AI-agent connector for pgAdmin with RBAC roles, audit logging and an MCP-compatible interface for PostgreSQL.' },
       { name: 'pythonSiemens', desc: 'Industrial tooling from the factory floor: Python ↔ Siemens PLC communication (OPC UA / S7), data logging and vision pipelines.' },
@@ -214,7 +248,9 @@ const en: Translation = {
     afterExperience: ', the ',
     stack: 'full tech stack',
     afterStack: ', the ',
-    projects: 'open-source projects',
+    openSource: 'open-source libraries',
+    afterOpenSource: ', ',
+    projects: 'projects',
     afterProjects: ', and the ',
     writing: 'technical articles',
     tail: '.',
@@ -223,7 +259,7 @@ const en: Translation = {
 }
 
 const ru: Translation = {
-  nav: { about: 'Обо мне', experience: 'Опыт работы', stack: 'Технический стек', projects: "Проекты и Open Source", writing: 'Технические статьи', contact: 'Контактные данные' },
+  nav: { about: 'Обо мне', experience: 'Опыт работы', stack: 'Технический стек', openSource: 'Open source', projects: 'Проекты', writing: 'Технические статьи', contact: 'Контактные данные' },
   hero: {
     badge: 'Открыт к предложениям',
     role: 'Backend Tech Lead · AI-инженер · автор open source',
@@ -235,7 +271,7 @@ const ru: Translation = {
   stats: [
     { value: '12+', label: 'лет в инженерии' },
     { value: '20+', label: 'публичных репозиториев' },
-    { value: '3', label: 'пакета на PyPI' },
+    { value: '5', label: 'пакета на PyPI' },
     { value: '10+', label: 'технических статей' },
   ],
   about: {
@@ -322,17 +358,42 @@ const ru: Translation = {
       { title: 'Frontend', items: ['Vue.js', 'Nuxt', 'React (дашборды)', 'HTML', 'JavaScript', 'Адаптивная вёрстка', 'SEO'] },
     ],
   },
+  openSource: {
+    label: 'Open source',
+    heading: 'Опубликованные Python-библиотеки',
+    sub: 'Пакеты на PyPI — инструменты для Django Admin, CRUD в FastAPI, векторный поиск, маршрутизация LLM и управление OpenRouter.',
+    viewRepo: 'GitHub',
+    items: [
+      {
+        name: 'fastapi-viewsets',
+        desc: 'ViewSets в стиле DRF для FastAPI: адаптеры SQLAlchemy, Tortoise и Peewee, поддержка Pydantic v2.',
+      },
+      {
+        name: 'django-graph-search',
+        desc: 'Векторный поиск по моделям Django с обходом графа связей, опциональный LangGraph и диалоговый поиск.',
+      },
+      {
+        name: 'llm-cache-router',
+        desc: 'Семантический кэш, мультипровайдерный роутер LLM и учёт затрат (OpenAI, Anthropic, Gemini, Ollama, MiniMax и др.).',
+      },
+      {
+        name: 'django-openrouter',
+        desc: 'Django-приложение для моделей OpenRouter, профилей использования, бюджетов и логов запросов в admin.',
+      },
+      {
+        name: 'django-modelsheet',
+        desc: 'Табличное редактирование, формулы и предпросмотр массовых операций в Django Admin.',
+      },
+    ],
+  },
   projects: {
-    label: "Проекты и Open Source",
-    heading: "Продукты, библиотеки и инструменты",
-    sub: 'Продакшн-уровень open source и выпущенные AI-продукты — GitHub, PyPI, App Store, статьи на Medium и dev.to.',
+    label: 'Проекты',
+    heading: 'Продукты и инструменты',
+    sub: 'Выпущенные приложения и утилиты помимо PyPI-библиотек — iOS, CLI и интеграции.',
     viewRepo: 'Смотреть репозиторий',
     viewSite: 'Открыть сайт',
     items: [
       { name: 'EchoLang', desc: 'Офлайн AI-переводчик голоса для iPhone — распознавание речи Whisper и перевод TranslateGemma прямо на устройстве через MLX. 33 языка, без облака и аккаунтов, полная приватность.' },
-      { name: 'fastapi-viewsets', desc: 'ViewSets в стиле DRF для FastAPI — автогенерация CRUD-эндпоинтов из моделей SQLAlchemy, Tortoise или Peewee.' },
-      { name: 'django-graph-search', desc: 'Продакшн семантический векторный поиск для Django — обходит связи FK/M2M, готов к RAG, без миграций.' },
-      { name: 'llm-cache-router', desc: 'Семантическое кэширование + мультипровайдерная маршрутизация LLM с учётом расходов — лёгкая продакшн-библиотека.' },
       { name: 'testcaseer', desc: 'CLI-инструмент, превращающий действия в браузере в готовые тест-кейсы. Хватит писать их вручную.' },
       { name: 'pgadmin-ai-gateway', desc: 'Безопасный коннектор AI-агентов для pgAdmin с RBAC-ролями, аудитом и MCP-совместимым интерфейсом для PostgreSQL.' },
       { name: 'pythonSiemens', desc: 'Индустриальные инструменты с производства: связь Python ↔ PLC Siemens (OPC UA / S7), логирование данных и пайплайны машинного зрения.' },
@@ -357,7 +418,9 @@ const ru: Translation = {
     afterExperience: ', ',
     stack: 'полный технический стек',
     afterStack: ', ',
-    projects: 'open-source проекты',
+    openSource: 'open-source библиотеки',
+    afterOpenSource: ', ',
+    projects: 'проекты',
     afterProjects: ' и ',
     writing: 'технические статьи',
     tail: '.',
@@ -366,7 +429,7 @@ const ru: Translation = {
 }
 
 const be: Translation = {
-  nav: { about: 'Пра мяне', experience: 'Вопыт працы', stack: 'Тэхнічны стэк', projects: "Праекты і Open Source", writing: 'Тэхнічныя артыкулы', contact: 'Кантактныя даныя' },
+  nav: { about: 'Пра мяне', experience: 'Вопыт працы', stack: 'Тэхнічны стэк', openSource: 'Open source', projects: 'Праекты', writing: 'Тэхнічныя артыкулы', contact: 'Кантактныя даныя' },
   hero: {
     badge: 'Адкрыты да прапаноў',
     role: 'Backend Tech Lead · AI-інжынер · аўтар open source',
@@ -378,7 +441,7 @@ const be: Translation = {
   stats: [
     { value: '12+', label: 'гадоў у інжынерыі' },
     { value: '20+', label: 'публічных рэпазиторыяў' },
-    { value: '3', label: 'пакеты на PyPI' },
+    { value: '5', label: 'пакетаў на PyPI' },
     { value: '10+', label: 'тэхнічных артыкулаў' },
   ],
   about: {
@@ -465,17 +528,42 @@ const be: Translation = {
       { title: 'Frontend', items: ['Vue.js', 'Nuxt', 'React (дашборды)', 'HTML', 'JavaScript', 'Адаптыўная вёрстка', 'SEO'] },
     ],
   },
+  openSource: {
+    label: 'Open source',
+    heading: 'Апублікаваныя Python-бібліятэкі',
+    sub: 'Пакеты на PyPI — інструменты для Django Admin, CRUD у FastAPI, вектарны пошук, маршрутызацыя LLM і кіраванне OpenRouter.',
+    viewRepo: 'GitHub',
+    items: [
+      {
+        name: 'fastapi-viewsets',
+        desc: 'ViewSets у стылі DRF для FastAPI: адаптары SQLAlchemy, Tortoise і Peewee, падтрымка Pydantic v2.',
+      },
+      {
+        name: 'django-graph-search',
+        desc: 'Вектарны пошук па мадэлях Django з абходам графа сувязей, опцыянальны LangGraph і дыялагавы пошук.',
+      },
+      {
+        name: 'llm-cache-router',
+        desc: 'Семантычны кэш, мультыправайдарны роутар LLM і ўлік выдаткаў (OpenAI, Anthropic, Gemini, Ollama, MiniMax і інш.).',
+      },
+      {
+        name: 'django-openrouter',
+        desc: 'Django-прыкладанне для мадэляў OpenRouter, профіляў выкарыстання, бюджэтаў і логаў запытаў у admin.',
+      },
+      {
+        name: 'django-modelsheet',
+        desc: 'Таблічнае рэдагаванне, формулы і папярэдні прагляд масавых аперацый у Django Admin.',
+      },
+    ],
+  },
   projects: {
-    label: "Праекты і Open Source",
-    heading: "Прадукты, бібліятэкі і інструменты",
-    sub: 'Open source прадакшн-ўзроўню і выпушчаныя AI-прадукты — GitHub, PyPI, App Store, артыкулы на Medium і dev.to.',
+    label: 'Праекты',
+    heading: 'Прадукты і інструменты',
+    sub: 'Выпушчаныя прыкладанні і ўтыліты акрамя PyPI-бібліятэк — iOS, CLI і інтэграцыі.',
     viewRepo: 'Глядзець рэпазиторый',
     viewSite: 'Адкрыць сайт',
     items: [
       { name: 'EchoLang', desc: 'Афлайн AI-перакладчык голасу для iPhone — распазнаванне маўлення Whisper і пераклад TranslateGemma непасрэдна на прыладзе праз MLX. 33 мовы, без воблака і акаунтаў, поўная прыватнасць.' },
-      { name: 'fastapi-viewsets', desc: 'ViewSets у стылі DRF для FastAPI — аўтагенерацыя CRUD-эндпойнтаў з мадэляў SQLAlchemy, Tortoise або Peewee.' },
-      { name: 'django-graph-search', desc: 'Прадакшн семантычны вектарны пошук для Django — абыходзіць сувязі FK/M2M, гатовы да RAG, без міграцый.' },
-      { name: 'llm-cache-router', desc: 'Семантычнае кэшаванне + мультыправайдарная маршрутызацыя LLM з улікам выдаткаў — лёгкая прадакшн-бібліятэка.' },
       { name: 'testcaseer', desc: 'CLI-інструмент, які ператварае дзеянні ў браўзеры ў гатовыя тэст-кейсы. Больш не трэба пісаць іх уручную.' },
       { name: 'pgadmin-ai-gateway', desc: 'Бяспечны канектар AI-агентаў для pgAdmin з RBAC-ролямі, аўдытам і MCP-сумяшчальным інтэрфейсам для PostgreSQL.' },
       { name: 'pythonSiemens', desc: 'Індустрыяльныя інструменты з вытворчасці: сувязь Python ↔ PLC Siemens (OPC UA / S7), лагіраванне дадзеных і канвееры машыннага зроку.' },
@@ -500,7 +588,9 @@ const be: Translation = {
     afterExperience: ', ',
     stack: 'поўны тэхнічны стэк',
     afterStack: ', ',
-    projects: 'open-source праекты',
+    openSource: 'open-source бібліятэкі',
+    afterOpenSource: ', ',
+    projects: 'праекты',
     afterProjects: ' і ',
     writing: 'тэхнічныя артыкулы',
     tail: '.',

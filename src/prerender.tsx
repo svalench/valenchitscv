@@ -2,7 +2,8 @@ import { renderToString } from 'react-dom/server'
 import Home from './pages/Home'
 import { type Lang } from './i18n'
 import { alternateNames, availableLanguages, documentTitle, imageAlts, metaDescriptions, personNames } from './locales'
-import { links, profile } from './data'
+import { links, openSourceLibraries, profile } from './data'
+import { translations } from './i18n'
 
 export function render(lang: Lang) {
   return {
@@ -20,5 +21,17 @@ export function render(lang: Lang) {
     addressLocality: profile.addressLocality,
     addressCountry: profile.addressCountry,
     sameAs: [...Object.values(links), ...profile.projects],
+    softwareSourceCode: openSourceLibraries.map((lib) => {
+      const desc = translations.en.openSource.items.find((item) => item.name === lib.name)?.desc ?? ''
+      return {
+        name: lib.name,
+        description: desc,
+        codeRepository: lib.url,
+        programmingLanguage: 'Python',
+        softwareVersion: lib.version,
+        license: lib.license,
+        downloadUrl: lib.pypi,
+      }
+    }),
   }
 }

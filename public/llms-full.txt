@@ -1,6 +1,6 @@
 # Alexander Valenchits
 
-> Python Django / FastAPI developer. Backend developer, Minsk, Belarus, remote. Tech Lead for LLM and RAG.
+> Python Django / FastAPI developer. Backend Tech Lead in Minsk, remote. LLM, RAG and PyPI open-source author.
 
 Alexander Valenchits — Python Backend Tech Lead & AI Engineer
 
@@ -42,7 +42,7 @@ English
 
 Alexander Valenchits
 
-Python Django / FastAPI developer. Backend developer, Minsk, Belarus, remote. Tech Lead for LLM and RAG.
+Python Django / FastAPI developer. Backend Tech Lead in Minsk, remote. LLM, RAG and PyPI open-source author.
 
 Open to work
 
@@ -60,7 +60,7 @@ Years in engineering
 
 Public repositories
 
-3
+5
 
 PyPI packages
 
@@ -230,27 +230,41 @@ Frontend
 - Responsive design
 - SEO
 
-Projects & Open Source
+Open source
 
-Products, libraries & tools
+Published Python libraries
 
-Production-grade open source and shipped AI products — published on GitHub and PyPI, in the App Store, written about on Medium and dev.to.
+Reusable packages on PyPI — Django admin tooling, FastAPI CRUD generators, vector search, LLM routing and OpenRouter management.
+
+fastapi-viewsets
+
+DRF-style viewsets for FastAPI with SQLAlchemy, Tortoise and Peewee adapters plus Pydantic v2 support.
+
+django-graph-search
+
+Vector search for Django models with graph relations, optional LangGraph pipeline and conversational search.
+
+llm-cache-router
+
+Semantic cache, multi-provider LLM router and cost tracker (OpenAI, Anthropic, Gemini, Ollama, MiniMax and more).
+
+django-openrouter
+
+Reusable Django app for OpenRouter models, usage profiles, budgets and request logs from Django admin.
+
+django-modelsheet
+
+Spreadsheet editing, formulas and previewed bulk operations for Django Admin.
+
+Projects
+
+Products & tools
+
+Shipped apps and side tools beyond the PyPI libraries — iOS, CLI utilities and integrations.
 
 EchoLang
 
 Offline AI voice translator for iPhone — on-device Whisper speech recognition and TranslateGemma translation via MLX. 33 languages, no cloud, no accounts, fully private.
-
-fastapi-viewsets
-
-DRF-style ViewSets for FastAPI — auto-generates CRUD endpoints from SQLAlchemy, Tortoise or Peewee models.
-
-django-graph-search
-
-Production-ready semantic vector search for Django — traverses FK/M2M relations, RAG-ready, zero migrations.
-
-llm-cache-router
-
-Semantic caching + multi-provider LLM routing with cost tracking — a lightweight production library.
 
 testcaseer
 
@@ -308,7 +322,7 @@ Russian
 
 Александр Валенчиц
 
-Python-разработчик Django/FastAPI, Минск. Backend на FastAPI и Django, удалённо. LLM и RAG.
+Python Django/FastAPI, Минск, удалённо. Tech Lead: LLM, RAG и автор пакетов на PyPI.
 
 Открыт к предложениям
 
@@ -326,7 +340,7 @@ Python-разработчик Django/FastAPI, Минск. Разрабатыва
 
 публичных репозиториев
 
-3
+5
 
 пакета на PyPI
 
@@ -496,27 +510,41 @@ Frontend
 - Адаптивная вёрстка
 - SEO
 
-Проекты и Open Source
+Open source
 
-Продукты, библиотеки и инструменты
+Опубликованные Python-библиотеки
 
-Продакшн-уровень open source и выпущенные AI-продукты — GitHub, PyPI, App Store, статьи на Medium и dev.to.
+Пакеты на PyPI — инструменты для Django Admin, CRUD в FastAPI, векторный поиск, маршрутизация LLM и управление OpenRouter.
+
+fastapi-viewsets
+
+ViewSets в стиле DRF для FastAPI: адаптеры SQLAlchemy, Tortoise и Peewee, поддержка Pydantic v2.
+
+django-graph-search
+
+Векторный поиск по моделям Django с обходом графа связей, опциональный LangGraph и диалоговый поиск.
+
+llm-cache-router
+
+Семантический кэш, мультипровайдерный роутер LLM и учёт затрат (OpenAI, Anthropic, Gemini, Ollama, MiniMax и др.).
+
+django-openrouter
+
+Django-приложение для моделей OpenRouter, профилей использования, бюджетов и логов запросов в admin.
+
+django-modelsheet
+
+Табличное редактирование, формулы и предпросмотр массовых операций в Django Admin.
+
+Проекты
+
+Продукты и инструменты
+
+Выпущенные приложения и утилиты помимо PyPI-библиотек — iOS, CLI и интеграции.
 
 EchoLang
 
 Офлайн AI-переводчик голоса для iPhone — распознавание речи Whisper и перевод TranslateGemma прямо на устройстве через MLX. 33 языка, без облака и аккаунтов, полная приватность.
-
-fastapi-viewsets
-
-ViewSets в стиле DRF для FastAPI — автогенерация CRUD-эндпоинтов из моделей SQLAlchemy, Tortoise или Peewee.
-
-django-graph-search
-
-Продакшн семантический векторный поиск для Django — обходит связи FK/M2M, готов к RAG, без миграций.
-
-llm-cache-router
-
-Семантическое кэширование + мультипровайдерная маршрутизация LLM с учётом расходов — лёгкая продакшн-библиотека.
 
 testcaseer
 
@@ -574,7 +602,7 @@ Belarusian
 
 Аляксандр Валенчыц
 
-Python-распрацоўшчык Django/FastAPI, Мінск. Backend на FastAPI і Django, аддалена. LLM і RAG.
+Python Django/FastAPI, Мінск, аддалена. Tech Lead: LLM, RAG і аўтар пакетаў на PyPI.
 
 Адкрыты да прапаноў
 
@@ -592,9 +620,9 @@ Python-распрацоўшчык Django/FastAPI, Мінск. Распрацоў
 
 публічных рэпазиторыяў
 
-3
+5
 
-пакеты на PyPI
+пакетаў на PyPI
 
 10+
 
@@ -762,27 +790,41 @@ Frontend
 - Адаптыўная вёрстка
 - SEO
 
-Праекты і Open Source
+Open source
 
-Прадукты, бібліятэкі і інструменты
+Апублікаваныя Python-бібліятэкі
 
-Open source прадакшн-ўзроўню і выпушчаныя AI-прадукты — GitHub, PyPI, App Store, артыкулы на Medium і dev.to.
+Пакеты на PyPI — інструменты для Django Admin, CRUD у FastAPI, вектарны пошук, маршрутызацыя LLM і кіраванне OpenRouter.
+
+fastapi-viewsets
+
+ViewSets у стылі DRF для FastAPI: адаптары SQLAlchemy, Tortoise і Peewee, падтрымка Pydantic v2.
+
+django-graph-search
+
+Вектарны пошук па мадэлях Django з абходам графа сувязей, опцыянальны LangGraph і дыялагавы пошук.
+
+llm-cache-router
+
+Семантычны кэш, мультыправайдарны роутар LLM і ўлік выдаткаў (OpenAI, Anthropic, Gemini, Ollama, MiniMax і інш.).
+
+django-openrouter
+
+Django-прыкладанне для мадэляў OpenRouter, профіляў выкарыстання, бюджэтаў і логаў запытаў у admin.
+
+django-modelsheet
+
+Таблічнае рэдагаванне, формулы і папярэдні прагляд масавых аперацый у Django Admin.
+
+Праекты
+
+Прадукты і інструменты
+
+Выпушчаныя прыкладанні і ўтыліты акрамя PyPI-бібліятэк — iOS, CLI і інтэграцыі.
 
 EchoLang
 
 Афлайн AI-перакладчык голасу для iPhone — распазнаванне маўлення Whisper і пераклад TranslateGemma непасрэдна на прыладзе праз MLX. 33 мовы, без воблака і акаунтаў, поўная прыватнасць.
-
-fastapi-viewsets
-
-ViewSets у стылі DRF для FastAPI — аўтагенерацыя CRUD-эндпойнтаў з мадэляў SQLAlchemy, Tortoise або Peewee.
-
-django-graph-search
-
-Прадакшн семантычны вектарны пошук для Django — абыходзіць сувязі FK/M2M, гатовы да RAG, без міграцый.
-
-llm-cache-router
-
-Семантычнае кэшаванне + мультыправайдарная маршрутызацыя LLM з улікам выдаткаў — лёгкая прадакшн-бібліятэка.
 
 testcaseer
 
@@ -838,15 +880,15 @@ Tech Lead & AI Engineer
 
 ## English
 
-- [Alexander Valenchits](https://valenchits.dev/): Python Django / FastAPI developer. Backend developer, Minsk, Belarus, remote. Tech Lead for LLM and RAG.
+- [Alexander Valenchits](https://valenchits.dev/): Python Django / FastAPI developer. Backend Tech Lead in Minsk, remote. LLM, RAG and PyPI open-source author.
 
 ## Russian
 
-- [Александр Валенчиц](https://valenchits.dev/ru/): Python-разработчик Django/FastAPI, Минск. Backend на FastAPI и Django, удалённо. LLM и RAG.
+- [Александр Валенчиц](https://valenchits.dev/ru/): Python Django/FastAPI, Минск, удалённо. Tech Lead: LLM, RAG и автор пакетов на PyPI.
 
 ## Belarusian
 
-- [Аляксандр Валенчыц](https://valenchits.dev/be/): Python-распрацоўшчык Django/FastAPI, Мінск. Backend на FastAPI і Django, аддалена. LLM і RAG.
+- [Аляксандр Валенчыц](https://valenchits.dev/be/): Python Django/FastAPI, Мінск, аддалена. Tech Lead: LLM, RAG і аўтар пакетаў на PyPI.
 
 ## Find me on
 
@@ -857,12 +899,17 @@ Tech Lead & AI Engineer
 - [Wellfound](https://wellfound.com/u/valenchits): valenchits
 - [Hirify](https://hirify.me/valenchits): valenchits
 
-## Projects & Open Source
+## Open Source
+
+- [fastapi-viewsets](https://github.com/svalench/fastapi_viewsets): DRF-style viewsets for FastAPI with SQLAlchemy, Tortoise and Peewee adapters plus Pydantic v2 support.
+- [django-graph-search](https://github.com/svalench/django_graph_search): Vector search for Django models with graph relations, optional LangGraph pipeline and conversational search.
+- [llm-cache-router](https://github.com/svalench/llm-cache-router): Semantic cache, multi-provider LLM router and cost tracker (OpenAI, Anthropic, Gemini, Ollama, MiniMax and more).
+- [django-openrouter](https://github.com/svalench/django-openrouter): Reusable Django app for OpenRouter models, usage profiles, budgets and request logs from Django admin.
+- [django-modelsheet](https://github.com/svalench/django-modelsheet): Spreadsheet editing, formulas and previewed bulk operations for Django Admin.
+
+## Projects
 
 - [EchoLang](https://echolang.io): Offline AI voice translator for iPhone — on-device Whisper speech recognition and TranslateGemma translation via MLX. 33 languages, no cloud, no accounts, fully private.
-- [fastapi-viewsets](https://github.com/svalench/fastapi_viewsets): DRF-style ViewSets for FastAPI — auto-generates CRUD endpoints from SQLAlchemy, Tortoise or Peewee models.
-- [django-graph-search](https://github.com/svalench/django_graph_search): Production-ready semantic vector search for Django — traverses FK/M2M relations, RAG-ready, zero migrations.
-- [llm-cache-router](https://github.com/svalench/llm-cache-router): Semantic caching + multi-provider LLM routing with cost tracking — a lightweight production library.
 - [testcaseer](https://github.com/svalench/testcaseer): CLI tool that transforms browser actions into ready-to-use test cases. Stop writing them by hand.
 - [pgadmin-ai-gateway](https://github.com/svalench/pgadmin-ai-gateway): Secure AI-agent connector for pgAdmin with RBAC roles, audit logging and an MCP-compatible interface for PostgreSQL.
 - [pythonSiemens](https://github.com/svalench/pythonSiemens): Industrial tooling from the factory floor: Python ↔ Siemens PLC communication (OPC UA / S7), data logging and vision pipelines.
@@ -880,3 +927,5 @@ Tech Lead & AI Engineer
 - [fastapi-viewsets](https://pypi.org/project/fastapi-viewsets/): PyPI
 - [django-graph-search](https://pypi.org/project/django-graph-search/): PyPI
 - [llm-cache-router](https://pypi.org/project/llm-cache-router/): PyPI
+- [django-openrouter](https://pypi.org/project/django-openrouter/): PyPI
+- [django-modelsheet](https://pypi.org/project/django-modelsheet/): PyPI

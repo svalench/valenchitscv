@@ -13,6 +13,7 @@ export default function Header() {
     ['#about', t.nav.about],
     ['#experience', t.nav.experience],
     ['#stack', t.nav.stack],
+    ['#opensource', t.nav.openSource],
     ['#projects', t.nav.projects],
     ['#writing', t.nav.writing],
     ['#contact', t.nav.contact],

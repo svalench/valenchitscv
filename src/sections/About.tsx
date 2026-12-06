@@ -56,6 +56,8 @@ export default function About() {
             {t.explore.afterExperience}
             <a href="#stack" className="text-link">{t.explore.stack}</a>
             {t.explore.afterStack}
+            <a href="#opensource" className="text-link">{t.explore.openSource}</a>
+            {t.explore.afterOpenSource}
             <a href="#projects" className="text-link">{t.explore.projects}</a>
             {t.explore.afterProjects}
             <a href="#writing" className="text-link">{t.explore.writing}</a>
