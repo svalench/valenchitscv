@@ -270,14 +270,6 @@ testcaseer
 
 CLI tool that transforms browser actions into ready-to-use test cases. Stop writing them by hand.
 
-pgadmin-ai-gateway
-
-Secure AI-agent connector for pgAdmin with RBAC roles, audit logging and an MCP-compatible interface for PostgreSQL.
-
-pythonSiemens
-
-Industrial tooling from the factory floor: Python ↔ Siemens PLC communication (OPC UA / S7), data logging and vision pipelines.
-
 Writing
 
 Articles & essays
@@ -549,14 +541,6 @@ EchoLang
 testcaseer
 
 CLI-инструмент, превращающий действия в браузере в готовые тест-кейсы. Хватит писать их вручную.
-
-pgadmin-ai-gateway
-
-Безопасный коннектор AI-агентов для pgAdmin с RBAC-ролями, аудитом и MCP-совместимым интерфейсом для PostgreSQL.
-
-pythonSiemens
-
-Индустриальные инструменты с производства: связь Python ↔ PLC Siemens (OPC UA / S7), логирование данных и пайплайны машинного зрения.
 
 Публикации
 
@@ -830,14 +814,6 @@ testcaseer
 
 CLI-інструмент, які ператварае дзеянні ў браўзеры ў гатовыя тэст-кейсы. Больш не трэба пісаць іх уручную.
 
-pgadmin-ai-gateway
-
-Бяспечны канектар AI-агентаў для pgAdmin з RBAC-ролямі, аўдытам і MCP-сумяшчальным інтэрфейсам для PostgreSQL.
-
-pythonSiemens
-
-Індустрыяльныя інструменты з вытворчасці: сувязь Python ↔ PLC Siemens (OPC UA / S7), лагіраванне дадзеных і канвееры машыннага зроку.
-
 Публікацыі
 
 Артыкулы і эсэ
@@ -911,8 +887,6 @@ Tech Lead & AI Engineer
 
 - [EchoLang](https://echolang.io): Offline AI voice translator for iPhone — on-device Whisper speech recognition and TranslateGemma translation via MLX. 33 languages, no cloud, no accounts, fully private.
 - [testcaseer](https://github.com/svalench/testcaseer): CLI tool that transforms browser actions into ready-to-use test cases. Stop writing them by hand.
-- [pgadmin-ai-gateway](https://github.com/svalench/pgadmin-ai-gateway): Secure AI-agent connector for pgAdmin with RBAC roles, audit logging and an MCP-compatible interface for PostgreSQL.
-- [pythonSiemens](https://github.com/svalench/pythonSiemens): Industrial tooling from the factory floor: Python ↔ Siemens PLC communication (OPC UA / S7), data logging and vision pipelines.
 
 ## Writing
 

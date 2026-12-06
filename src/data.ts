@@ -24,7 +24,7 @@ export const profile = {
   ],
 }
 
-/** Опубликованные библиотеки (PyPI); звёзды и версии — снимок на 2025-12-06, обновлять вручную. */
+/** Опубликованные библиотеки (PyPI); звёзды и версии — снимок на 2026-12-06, обновлять вручную. */
 export interface OpenSourceMeta {
   name: string
   url: string
@@ -95,8 +95,6 @@ export interface ProjectMeta {
 export const projectsMeta: ProjectMeta[] = [
   { name: 'EchoLang', url: 'https://echolang.io/', product: 'iOS App', language: 'Swift · iOS', featured: true },
   { name: 'testcaseer', url: 'https://github.com/svalench/testcaseer', language: 'Python' },
-  { name: 'pgadmin-ai-gateway', url: 'https://github.com/svalench/pgadmin-ai-gateway', language: 'Python' },
-  { name: 'pythonSiemens', url: 'https://github.com/svalench/pythonSiemens', language: 'Python' },
 ]
 
 export interface Article {

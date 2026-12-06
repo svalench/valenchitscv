@@ -71,8 +71,6 @@ valenchits@icloud.com
 
 - [EchoLang](https://echolang.io): Offline AI voice translator for iPhone — on-device Whisper speech recognition and TranslateGemma translation via MLX. 33 languages, no cloud, no accounts, fully private.
 - [testcaseer](https://github.com/svalench/testcaseer): CLI tool that transforms browser actions into ready-to-use test cases. Stop writing them by hand.
-- [pgadmin-ai-gateway](https://github.com/svalench/pgadmin-ai-gateway): Secure AI-agent connector for pgAdmin with RBAC roles, audit logging and an MCP-compatible interface for PostgreSQL.
-- [pythonSiemens](https://github.com/svalench/pythonSiemens): Industrial tooling from the factory floor: Python ↔ Siemens PLC communication (OPC UA / S7), data logging and vision pipelines.
 
 ## Writing
 
