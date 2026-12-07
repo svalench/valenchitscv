@@ -14,7 +14,7 @@ export interface ExperienceItem {
 }
 
 export interface Translation {
-  nav: { about: string; experience: string; stack: string; openSource: string; projects: string; writing: string; contact: string }
+  nav: { about: string; experience: string; stack: string; openSource: string; projects: string; articles: string; writing: string; contact: string }
   hero: {
     badge: string
     role: string
@@ -59,6 +59,14 @@ export interface Translation {
     viewSite: string
     items: { name: string; desc: string }[]
   }
+  articles: {
+    label: string
+    heading: string
+    sub: string
+    readOnMedium: string
+    relatedPrefix: string
+    items: { slug: string; desc: string }[]
+  }
   writing: {
     label: string
     heading: string
@@ -89,7 +97,7 @@ export interface Translation {
 }
 
 const en: Translation = {
-  nav: { about: 'About me', experience: 'Work experience', stack: 'Tech stack', openSource: 'Open source', projects: 'Projects', writing: 'Technical writing', contact: 'Contact details' },
+  nav: { about: 'About me', experience: 'Work experience', stack: 'Tech stack', openSource: 'Open source', projects: 'Projects', articles: 'Articles', writing: 'Technical writing', contact: 'Contact details' },
   hero: {
     badge: 'Open to work',
     role: 'Backend Tech Lead · AI Engineer · Open-Source Author',
@@ -227,6 +235,31 @@ const en: Translation = {
       { name: 'testcaseer', desc: 'CLI tool that transforms browser actions into ready-to-use test cases. Stop writing them by hand.' },
     ],
   },
+  articles: {
+    label: 'Articles',
+    heading: 'Medium essays',
+    sub: 'Long-form posts on Django, FastAPI, LLM tooling and engineering — published on Medium as @chitsalex.',
+    readOnMedium: 'Read on Medium',
+    relatedPrefix: 'Covers the open-source library',
+    items: [
+      {
+        slug: 'django-openrouter-manage-django',
+        desc: 'How I manage OpenRouter models, retries, fallbacks and request logs from Django admin instead of scattering model IDs across feature code.',
+      },
+      {
+        slug: 'fastapi-viewsets-soft-deletes',
+        desc: 'What changed in fastapi-viewsets: soft deletes, nested resources, search and filters — DRF-style ViewSets without rewriting the same five endpoints.',
+      },
+      {
+        slug: 'ai-writes-code-programmers',
+        desc: 'Why the “developers are doomed” cycle keeps missing the point — and what the research actually says about what programmers still do.',
+      },
+      {
+        slug: 'shop-admin-fastapi-viewsets',
+        desc: 'A walkthrough of a shop admin CRUD panel built in minutes with fastapi-viewsets instead of hand-written LIST/GET/POST/PATCH/DELETE routes.',
+      },
+    ],
+  },
   writing: {
     label: 'Writing',
     heading: 'Articles & essays',
@@ -257,7 +290,7 @@ const en: Translation = {
 }
 
 const ru: Translation = {
-  nav: { about: 'Обо мне', experience: 'Опыт работы', stack: 'Технический стек', openSource: 'Open source', projects: 'Проекты', writing: 'Технические статьи', contact: 'Контактные данные' },
+  nav: { about: 'Обо мне', experience: 'Опыт работы', stack: 'Технический стек', openSource: 'Open source', projects: 'Проекты', articles: 'Статьи', writing: 'Технические статьи', contact: 'Контактные данные' },
   hero: {
     badge: 'Открыт к предложениям',
     role: 'Backend Tech Lead · AI-инженер · автор open source',
@@ -395,6 +428,31 @@ const ru: Translation = {
       { name: 'testcaseer', desc: 'CLI-инструмент, превращающий действия в браузере в готовые тест-кейсы. Хватит писать их вручную.' },
     ],
   },
+  articles: {
+    label: 'Статьи',
+    heading: 'Публикации на Medium',
+    sub: 'Развёрнутые посты про Django, FastAPI, LLM-инструменты и инженерию — на Medium под @chitsalex.',
+    readOnMedium: 'Читать на Medium',
+    relatedPrefix: 'Про open-source библиотеку',
+    items: [
+      {
+        slug: 'django-openrouter-manage-django',
+        desc: 'Как я управляю моделями OpenRouter, ретраями, fallback и логами запросов из Django admin, а не размазываю ID моделей по коду фич.',
+      },
+      {
+        slug: 'fastapi-viewsets-soft-deletes',
+        desc: 'Что нового в fastapi-viewsets: soft delete, вложенные ресурсы, поиск и фильтры — ViewSets в стиле DRF без переписывания одних и тех же пяти эндпоинтов.',
+      },
+      {
+        slug: 'ai-writes-code-programmers',
+        desc: 'Почему цикл «разработчикам конец» снова и снова промахивается — и что исследования говорят о реальной работе программистов.',
+      },
+      {
+        slug: 'shop-admin-fastapi-viewsets',
+        desc: 'Разбор админки магазина на CRUD за минуты с fastapi-viewsets вместо ручных LIST/GET/POST/PATCH/DELETE маршрутов.',
+      },
+    ],
+  },
   writing: {
     label: 'Публикации',
     heading: 'Статьи и эссе',
@@ -425,7 +483,7 @@ const ru: Translation = {
 }
 
 const be: Translation = {
-  nav: { about: 'Пра мяне', experience: 'Вопыт працы', stack: 'Тэхнічны стэк', openSource: 'Open source', projects: 'Праекты', writing: 'Тэхнічныя артыкулы', contact: 'Кантактныя даныя' },
+  nav: { about: 'Пра мяне', experience: 'Вопыт працы', stack: 'Тэхнічны стэк', openSource: 'Open source', projects: 'Праекты', articles: 'Артыкулы', writing: 'Тэхнічныя артыкулы', contact: 'Кантактныя даныя' },
   hero: {
     badge: 'Адкрыты да прапаноў',
     role: 'Backend Tech Lead · AI-інжынер · аўтар open source',
@@ -561,6 +619,31 @@ const be: Translation = {
     items: [
       { name: 'EchoLang', desc: 'Афлайн AI-перакладчык голасу для iPhone — распазнаванне маўлення Whisper і пераклад TranslateGemma непасрэдна на прыладзе праз MLX. 33 мовы, без воблака і акаунтаў, поўная прыватнасць.' },
       { name: 'testcaseer', desc: 'CLI-інструмент, які ператварае дзеянні ў браўзеры ў гатовыя тэст-кейсы. Больш не трэба пісаць іх уручную.' },
+    ],
+  },
+  articles: {
+    label: 'Артыкулы',
+    heading: 'Публікацыі на Medium',
+    sub: 'Разгорнутыя посты пра Django, FastAPI, LLM-інструменты і інжынерыю — на Medium як @chitsalex.',
+    readOnMedium: 'Чытаць на Medium',
+    relatedPrefix: 'Пра open-source бібліятэку',
+    items: [
+      {
+        slug: 'django-openrouter-manage-django',
+        desc: 'Як я кірую мадэлямі OpenRouter, ретраямі, fallback і логамі запытаў з Django admin, а не размазваю ID мадэляў па кодзе фіч.',
+      },
+      {
+        slug: 'fastapi-viewsets-soft-deletes',
+        desc: 'Што новага ў fastapi-viewsets: soft delete, укладзеныя рэсурсы, пошук і фільтры — ViewSets у стылі DRF без перапісу тых самых пяці эндпоінтаў.',
+      },
+      {
+        slug: 'ai-writes-code-programmers',
+        desc: 'Чаму цыкл «распрацоўшчыкам канец» зноў і зноў промахваецца — і што даследаванні кажуць пра рэальную працу праграмістаў.',
+      },
+      {
+        slug: 'shop-admin-fastapi-viewsets',
+        desc: 'Разбор адмінкі крамы на CRUD за хвіліны з fastapi-viewsets замест ручных LIST/GET/POST/PATCH/DELETE маршрутаў.',
+      },
     ],
   },
   writing: {

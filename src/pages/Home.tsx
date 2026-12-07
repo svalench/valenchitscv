@@ -8,6 +8,7 @@ import Experience from '../sections/Experience'
 import Stack from '../sections/Stack'
 import OpenSource from '../sections/OpenSource'
 import Projects from '../sections/Projects'
+import Articles from '../sections/Articles'
 import Writing from '../sections/Writing'
 import Contact from '../sections/Contact'
 import Footer from '../sections/Footer'
@@ -27,6 +28,7 @@ function Page() {
             <Stack />
             <OpenSource />
             <Projects />
+            <Articles />
             <Writing />
             <Contact />
             <Footer />

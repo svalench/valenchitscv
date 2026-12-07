@@ -15,6 +15,7 @@ export default function Header() {
     ['#stack', t.nav.stack],
     ['#opensource', t.nav.openSource],
     ['#projects', t.nav.projects],
+    ['#articles', t.nav.articles],
     ['#writing', t.nav.writing],
     ['#contact', t.nav.contact],
   ] as const

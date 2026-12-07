@@ -74,6 +74,7 @@ for (const [lang, path, name] of [['en', '/', 'Alexander'], ['ru', '/ru/', 'Ал
   assert(html.includes('href="#experience"'))
   assert(html.includes('href="#opensource"'))
   assert(html.includes('href="#projects"'))
+  assert(html.includes('href="#articles"'))
   assert(html.includes('href="#writing"'))
   if (lang !== 'en') assert(html.includes('English version of this page'))
   if (lang !== 'ru') assert(html.includes('Русская версия этой страницы'))
@@ -86,6 +87,7 @@ for (const [lang, path, name] of [['en', '/', 'Alexander'], ['ru', '/ru/', 'Ал
   assert.equal(schema.mainEntity.address.addressLocality, 'Minsk')
   assert.equal(schema.mainEntity.worksFor.name, 'Alusoft')
   assert(schema.mainEntity.knowsAbout.includes('Django'))
+  assert(schema.mainEntity.sameAs.includes('https://medium.com/@chitsalex'))
   assert(schema.mainEntity.sameAs.includes('https://echolang.io'))
   assert(!schema.mainEntity.sameAs.some((url) => url.toLowerCase().includes(removedProduct)))
   assert(schema.mainEntity.alternateName.includes('Aliaksandr Valenchits'))
@@ -96,6 +98,12 @@ for (const [lang, path, name] of [['en', '/', 'Alexander'], ['ru', '/ru/', 'Ал
   const software = blocks.filter((block) => block['@type'] === 'SoftwareSourceCode')
   assert.equal(software.length, 5)
   assert(software.some((block) => block.name === 'django-openrouter' && block.downloadUrl.includes('pypi.org')))
+  const articlesList = blocks.find((block) => block['@type'] === 'ItemList' && block['@id'] === `${base}/#articles`)
+  assert(articlesList)
+  assert.equal(articlesList.itemListElement.length, 4)
+  const blogPosts = blocks.filter((block) => block['@type'] === 'BlogPosting')
+  assert.equal(blogPosts.length, 4)
+  assert(blogPosts.every((block) => block.author['@id'] === `${base}/#person` && block.datePublished))
   for (const match of html.matchAll(/(?:src|href|srcset|imagesrcset)="([^"]+)"/g)) {
     for (const part of match[1].split(',')) {
       const url = part.trim().split(/\s+/)[0]
@@ -121,6 +129,7 @@ assert(llms.includes('## Belarusian\n\n- [Аляксандр Валенчыц](h
 assert(llms.includes('## Find me on\n'))
 assert(llms.includes('## Open Source\n'))
 assert(llms.includes('## Projects\n'))
+assert(llms.includes('## Articles\n'))
 assert(llms.includes('## Writing\n'))
 assert(llms.includes('## Optional\n'))
 for (const url of [
@@ -136,6 +145,10 @@ for (const url of [
   'https://github.com/svalench/django-openrouter',
   'https://github.com/svalench/django_graph_search',
   'https://github.com/svalench/llm-cache-router',
+  'https://medium.com/@chitsalex/i-built-django-openrouter-to-make-ai-features-easier-to-manage-in-django-b5867ebe8323',
+  'https://medium.com/@chitsalex/i-improved-fastapi-viewsets-soft-deletes-nested-resources-search-and-filters-all-in-one-class-9efd238d0e14',
+  'https://medium.com/@chitsalex/ai-writes-code-now-so-what-do-we-still-need-programmers-for-9bef70ff467e',
+  'https://medium.com/@chitsalex/building-a-shop-admin-panel-crud-in-minutes-with-fastapi-viewsets-23d23bdcd6b1',
   `${base}/llms-full.txt`,
 ]) {
   assert(llms.includes(`](${url})`), url)

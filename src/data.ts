@@ -97,6 +97,50 @@ export const projectsMeta: ProjectMeta[] = [
   { name: 'testcaseer', url: 'https://github.com/svalench/testcaseer', language: 'Python' },
 ]
 
+/** Medium-публикации для секции Articles (метаданные из RSS @chitsalex, 2026-12-07). */
+export interface MediumArticleMeta {
+  slug: string
+  title: string
+  url: string
+  datePublished: string
+  dateLabel: string
+  relatedLibrary?: string
+}
+
+export const mediumArticles: MediumArticleMeta[] = [
+  {
+    slug: 'django-openrouter-manage-django',
+    title: 'I Built django-openrouter to Make AI Features Easier to Manage in Django',
+    url: 'https://medium.com/@chitsalex/i-built-django-openrouter-to-make-ai-features-easier-to-manage-in-django-b5867ebe8323',
+    datePublished: '2026-12-05',
+    dateLabel: 'Dec 2026',
+    relatedLibrary: 'django-openrouter',
+  },
+  {
+    slug: 'fastapi-viewsets-soft-deletes',
+    title: 'I improved fastapi-viewsets: soft deletes, nested resources, search, and filters — all in one class',
+    url: 'https://medium.com/@chitsalex/i-improved-fastapi-viewsets-soft-deletes-nested-resources-search-and-filters-all-in-one-class-9efd238d0e14',
+    datePublished: '2026-11-05',
+    dateLabel: 'Nov 2026',
+    relatedLibrary: 'fastapi-viewsets',
+  },
+  {
+    slug: 'ai-writes-code-programmers',
+    title: 'AI Writes Code Now. So What Do We Still Need Programmers For?',
+    url: 'https://medium.com/@chitsalex/ai-writes-code-now-so-what-do-we-still-need-programmers-for-9bef70ff467e',
+    datePublished: '2026-09-13',
+    dateLabel: 'Sep 2026',
+  },
+  {
+    slug: 'shop-admin-fastapi-viewsets',
+    title: 'Building a Shop Admin Panel CRUD in Minutes with fastapi-viewsets',
+    url: 'https://medium.com/@chitsalex/building-a-shop-admin-panel-crud-in-minutes-with-fastapi-viewsets-23d23bdcd6b1',
+    datePublished: '2026-06-28',
+    dateLabel: 'Jun 2026',
+    relatedLibrary: 'fastapi-viewsets',
+  },
+]
+
 export interface Article {
   title: string
   url: string

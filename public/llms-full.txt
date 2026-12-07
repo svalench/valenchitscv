@@ -270,6 +270,36 @@ testcaseer
 
 CLI tool that transforms browser actions into ready-to-use test cases. Stop writing them by hand.
 
+Articles
+
+Medium essays
+
+Long-form posts on Django, FastAPI, LLM tooling and engineering — published on Medium as @chitsalex.
+
+I Built django-openrouter to Make AI Features Easier to Manage in Django
+
+How I manage OpenRouter models, retries, fallbacks and request logs from Django admin instead of scattering model IDs across feature code.
+
+Medium · Dec 2026
+
+I improved fastapi-viewsets: soft deletes, nested resources, search, and filters — all in one class
+
+What changed in fastapi-viewsets: soft deletes, nested resources, search and filters — DRF-style ViewSets without rewriting the same five endpoints.
+
+Medium · Nov 2026
+
+AI Writes Code Now. So What Do We Still Need Programmers For?
+
+Why the “developers are doomed” cycle keeps missing the point — and what the research actually says about what programmers still do.
+
+Medium · Sep 2026
+
+Building a Shop Admin Panel CRUD in Minutes with fastapi-viewsets
+
+A walkthrough of a shop admin CRUD panel built in minutes with fastapi-viewsets instead of hand-written LIST/GET/POST/PATCH/DELETE routes.
+
+Medium · Jun 2026
+
 Writing
 
 Articles & essays
@@ -541,6 +571,36 @@ EchoLang
 testcaseer
 
 CLI-инструмент, превращающий действия в браузере в готовые тест-кейсы. Хватит писать их вручную.
+
+Статьи
+
+Публикации на Medium
+
+Развёрнутые посты про Django, FastAPI, LLM-инструменты и инженерию — на Medium под @chitsalex.
+
+I Built django-openrouter to Make AI Features Easier to Manage in Django
+
+Как я управляю моделями OpenRouter, ретраями, fallback и логами запросов из Django admin, а не размазываю ID моделей по коду фич.
+
+Medium · Dec 2026
+
+I improved fastapi-viewsets: soft deletes, nested resources, search, and filters — all in one class
+
+Что нового в fastapi-viewsets: soft delete, вложенные ресурсы, поиск и фильтры — ViewSets в стиле DRF без переписывания одних и тех же пяти эндпоинтов.
+
+Medium · Nov 2026
+
+AI Writes Code Now. So What Do We Still Need Programmers For?
+
+Почему цикл «разработчикам конец» снова и снова промахивается — и что исследования говорят о реальной работе программистов.
+
+Medium · Sep 2026
+
+Building a Shop Admin Panel CRUD in Minutes with fastapi-viewsets
+
+Разбор админки магазина на CRUD за минуты с fastapi-viewsets вместо ручных LIST/GET/POST/PATCH/DELETE маршрутов.
+
+Medium · Jun 2026
 
 Публикации
 
@@ -814,6 +874,36 @@ testcaseer
 
 CLI-інструмент, які ператварае дзеянні ў браўзеры ў гатовыя тэст-кейсы. Больш не трэба пісаць іх уручную.
 
+Артыкулы
+
+Публікацыі на Medium
+
+Разгорнутыя посты пра Django, FastAPI, LLM-інструменты і інжынерыю — на Medium як @chitsalex.
+
+I Built django-openrouter to Make AI Features Easier to Manage in Django
+
+Як я кірую мадэлямі OpenRouter, ретраямі, fallback і логамі запытаў з Django admin, а не размазваю ID мадэляў па кодзе фіч.
+
+Medium · Dec 2026
+
+I improved fastapi-viewsets: soft deletes, nested resources, search, and filters — all in one class
+
+Што новага ў fastapi-viewsets: soft delete, укладзеныя рэсурсы, пошук і фільтры — ViewSets у стылі DRF без перапісу тых самых пяці эндпоінтаў.
+
+Medium · Nov 2026
+
+AI Writes Code Now. So What Do We Still Need Programmers For?
+
+Чаму цыкл «распрацоўшчыкам канец» зноў і зноў промахваецца — і што даследаванні кажуць пра рэальную працу праграмістаў.
+
+Medium · Sep 2026
+
+Building a Shop Admin Panel CRUD in Minutes with fastapi-viewsets
+
+Разбор адмінкі крамы на CRUD за хвіліны з fastapi-viewsets замест ручных LIST/GET/POST/PATCH/DELETE маршрутаў.
+
+Medium · Jun 2026
+
 Публікацыі
 
 Артыкулы і эсэ
@@ -887,6 +977,13 @@ Tech Lead & AI Engineer
 
 - [EchoLang](https://echolang.io): Offline AI voice translator for iPhone — on-device Whisper speech recognition and TranslateGemma translation via MLX. 33 languages, no cloud, no accounts, fully private.
 - [testcaseer](https://github.com/svalench/testcaseer): CLI tool that transforms browser actions into ready-to-use test cases. Stop writing them by hand.
+
+## Articles
+
+- [I Built django-openrouter to Make AI Features Easier to Manage in Django](https://medium.com/@chitsalex/i-built-django-openrouter-to-make-ai-features-easier-to-manage-in-django-b5867ebe8323): Dec 2026 — How I manage OpenRouter models, retries, fallbacks and request logs from Django admin instead of scattering model IDs across feature code.
+- [I improved fastapi-viewsets: soft deletes, nested resources, search, and filters — all in one class](https://medium.com/@chitsalex/i-improved-fastapi-viewsets-soft-deletes-nested-resources-search-and-filters-all-in-one-class-9efd238d0e14): Nov 2026 — What changed in fastapi-viewsets: soft deletes, nested resources, search and filters — DRF-style ViewSets without rewriting the same five endpoints.
+- [AI Writes Code Now. So What Do We Still Need Programmers For?](https://medium.com/@chitsalex/ai-writes-code-now-so-what-do-we-still-need-programmers-for-9bef70ff467e): Sep 2026 — Why the “developers are doomed” cycle keeps missing the point — and what the research actually says about what programmers still do.
+- [Building a Shop Admin Panel CRUD in Minutes with fastapi-viewsets](https://medium.com/@chitsalex/building-a-shop-admin-panel-crud-in-minutes-with-fastapi-viewsets-23d23bdcd6b1): Jun 2026 — A walkthrough of a shop admin CRUD panel built in minutes with fastapi-viewsets instead of hand-written LIST/GET/POST/PATCH/DELETE routes.
 
 ## Writing
 

@@ -1,6 +1,6 @@
 /* Тексты llms.txt собираются только из словарей, data.ts и полей JSON-LD. */
 import { translations, type Lang } from './i18n'
-import { articles, links, openSourceLibraries, profile, projectsMeta } from './data'
+import { articles, links, mediumArticles, openSourceLibraries, profile, projectsMeta } from './data'
 import {
   aboutBadges,
   alternateNames,
@@ -93,6 +93,14 @@ function articleLines(): string[] {
   return articles.map((article) => linkLine(article.title, article.url, `${article.source} · ${article.date}`))
 }
 
+function mediumArticleLines(): string[] {
+  return mediumArticles.map((article) => {
+    const desc = translations.en.articles.items.find((item) => item.slug === article.slug)?.desc
+    const note = [article.dateLabel, desc].filter(Boolean).join(' — ')
+    return linkLine(article.title, article.url, note || undefined)
+  })
+}
+
 function openSourceLines(): string[] {
   return openSourceLibraries.map((meta) => {
     const localized = translations.en.openSource.items.find((item) => item.name === meta.name)
@@ -115,7 +123,8 @@ function linkSections(includeFull: boolean): string[] {
     ),
     section('Open Source', openSourceLines()),
     section('Projects', projectLines()),
-    // Заголовок секции фиксированный: подпись в навигации сайта может быть длиннее.
+    // Заголовки секций фиксированы: подписи в навигации сайта могут быть длиннее.
+    section('Articles', mediumArticleLines()),
     section('Writing', articleLines()),
   ]
   if (optional.length > 0) sections.push(section('Optional', optional))
@@ -146,6 +155,11 @@ function renderCv(lang: Lang): string {
   for (const item of t.openSource.items) chunks.push(item.name, item.desc)
   chunks.push(t.projects.label, t.projects.heading, t.projects.sub)
   for (const item of t.projects.items) chunks.push(item.name, item.desc)
+  chunks.push(t.articles.label, t.articles.heading, t.articles.sub)
+  for (const article of mediumArticles) {
+    const localized = t.articles.items.find((item) => item.slug === article.slug)
+    chunks.push(article.title, localized?.desc ?? '', `Medium · ${article.dateLabel}`)
+  }
   chunks.push(t.writing.label, t.writing.heading, t.writing.sub)
   for (const article of articles) chunks.push(article.title, `${article.source} · ${article.date}`)
   chunks.push(t.contact.label, t.contact.heading, t.contact.text, t.contact.cta, t.contact.profilesLabel, t.footer.rights, t.footer.built)

@@ -4,4 +4,4 @@ globs: src/llms.ts
 alwaysApply: false
 ---
 
-Секции `llms.txt` (`## Open Source`, `## Projects`, `## Writing`) — стабильный контракт. Не подставлять `translations.*.nav.*`: удлинение анкора в меню не должно переименовывать заголовок в llms.txt.
+Секции `llms.txt` (`## Open Source`, `## Projects`, `## Articles`, `## Writing`) — стабильный контракт. Не подставлять `translations.*.nav.*`: удлинение анкора в меню не должно переименовывать заголовок в llms.txt.
