@@ -84,6 +84,31 @@ try {
       downloadUrl: lib.downloadUrl,
       author: { '@id': `${base}/#person` },
     }))
+    const articlesItemList = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      '@id': `${base}/#articles`,
+      name: 'Medium articles by Alexander Valenchits',
+      itemListElement: page.blogPostings.map((post, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: post.url,
+        name: post.headline,
+      })),
+    }
+    const blogPostingBlocks = page.blogPostings.map((post, index) => ({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      '@id': `${base}/#article-${index}`,
+      headline: post.headline,
+      description: post.description,
+      url: post.url,
+      ...(post.datePublished ? { datePublished: post.datePublished } : {}),
+      author: { '@id': `${base}/#person` },
+      publisher: { '@id': `${base}/#person` },
+      inLanguage: 'en',
+      isPartOf: { '@id': `${base}/#articles` },
+    }))
     const alternates = langs.filter((lang) => lang !== page.lang)
     // x-default и en оба ведут на https://valenchits.dev/ — одна каноническая страница по умолчанию.
     const tags = `<link rel="canonical" href="${page.url}" />
@@ -106,7 +131,9 @@ try {
       <meta name="twitter:image:alt" content="${escape(page.ogImageAlt)}" />
       <script type="application/ld+json">${jsonLd(schema)}</script>
       <script type="application/ld+json">${jsonLd(website)}</script>
-      ${softwareBlocks.map((block) => `<script type="application/ld+json">${jsonLd(block)}</script>`).join('\n      ')}`
+      ${softwareBlocks.map((block) => `<script type="application/ld+json">${jsonLd(block)}</script>`).join('\n      ')}
+      <script type="application/ld+json">${jsonLd(articlesItemList)}</script>
+      ${blogPostingBlocks.map((block) => `<script type="application/ld+json">${jsonLd(block)}</script>`).join('\n      ')}`
     const output = template
       .replace('<html lang="en">', `<html lang="${page.lang}">`)
       .replace(/<title>.*?<\/title>/s, `<title>${escape(title)}</title>`)

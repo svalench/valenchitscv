@@ -72,6 +72,13 @@ valenchits@icloud.com
 - [EchoLang](https://echolang.io): Offline AI voice translator for iPhone — on-device Whisper speech recognition and TranslateGemma translation via MLX. 33 languages, no cloud, no accounts, fully private.
 - [testcaseer](https://github.com/svalench/testcaseer): CLI tool that transforms browser actions into ready-to-use test cases. Stop writing them by hand.
 
+## Articles
+
+- [I Built django-openrouter to Make AI Features Easier to Manage in Django](https://medium.com/@chitsalex/i-built-django-openrouter-to-make-ai-features-easier-to-manage-in-django-b5867ebe8323): Dec 2026 — How I manage OpenRouter models, retries, fallbacks and request logs from Django admin instead of scattering model IDs across feature code.
+- [I improved fastapi-viewsets: soft deletes, nested resources, search, and filters — all in one class](https://medium.com/@chitsalex/i-improved-fastapi-viewsets-soft-deletes-nested-resources-search-and-filters-all-in-one-class-9efd238d0e14): Nov 2026 — What changed in fastapi-viewsets: soft deletes, nested resources, search and filters — DRF-style ViewSets without rewriting the same five endpoints.
+- [AI Writes Code Now. So What Do We Still Need Programmers For?](https://medium.com/@chitsalex/ai-writes-code-now-so-what-do-we-still-need-programmers-for-9bef70ff467e): Sep 2026 — Why the “developers are doomed” cycle keeps missing the point — and what the research actually says about what programmers still do.
+- [Building a Shop Admin Panel CRUD in Minutes with fastapi-viewsets](https://medium.com/@chitsalex/building-a-shop-admin-panel-crud-in-minutes-with-fastapi-viewsets-23d23bdcd6b1): Jun 2026 — A walkthrough of a shop admin CRUD panel built in minutes with fastapi-viewsets instead of hand-written LIST/GET/POST/PATCH/DELETE routes.
+
 ## Writing
 
 - [fastapi-viewsets vs fastapi-crudrouter: Which CRUD Generator Should You Pick in 2026?](https://medium.com/@chitsalex/fastapi-viewsets-vs-fastapi-crudrouter-which-crud-generator-should-you-pick-in-2026-af5dda530f7c): Medium · Aug 2026

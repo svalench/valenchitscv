@@ -2,7 +2,7 @@ import { renderToString } from 'react-dom/server'
 import Home from './pages/Home'
 import { type Lang } from './i18n'
 import { alternateNames, availableLanguages, documentTitle, imageAlts, metaDescriptions, personNames } from './locales'
-import { links, openSourceLibraries, profile } from './data'
+import { links, mediumArticles, openSourceLibraries, profile } from './data'
 import { translations } from './i18n'
 
 export function render(lang: Lang) {
@@ -31,6 +31,15 @@ export function render(lang: Lang) {
         softwareVersion: lib.version,
         license: lib.license,
         downloadUrl: lib.pypi,
+      }
+    }),
+    blogPostings: mediumArticles.map((article) => {
+      const desc = translations.en.articles.items.find((item) => item.slug === article.slug)?.desc ?? ''
+      return {
+        headline: article.title,
+        url: article.url,
+        datePublished: article.datePublished,
+        description: desc,
       }
     }),
   }
